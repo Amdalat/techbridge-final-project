@@ -29,6 +29,7 @@ router.post('/register', async (req, res) => {
         saveUsers(users);
         res.status(201).json({ message: 'Account created successfully' });
     } catch (error) {
+        console.error("Registration error:", error);
         res.status(500).json({ message: 'Unable to create account' });
     }
 });
@@ -47,6 +48,7 @@ router.post('/login', async (req, res) => {
         const { id, name, email: userEmail, track, role } = user;
         res.json({ token, user: { id, name, email: userEmail, track, role } });
     } catch (error) {
+        console.error("Login error:", error);
         res.status(500).json({ message: 'Unable to sign in' });
     }
 });

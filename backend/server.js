@@ -1,10 +1,23 @@
 require('dotenv').config();
 const express = require('express');
 const path = require("path");
+const fs = require("fs");
 const cors = require('cors');
 const PORT = process.env.PORT || 3000;
 
 if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is missing');
+
+// Create missing data files
+const usersPath = path.join(__dirname, "users.json");
+const progressPath = path.join(__dirname, "progress.json");
+
+if (!fs.existsSync(usersPath)) {
+    fs.writeFileSync(usersPath, "[]");
+}
+
+if (!fs.existsSync(progressPath)) {
+    fs.writeFileSync(progressPath, "{}");
+}
 
 const authRoutes = require('./routes/auth');
 const taskRoutes = require('./routes/tasks');
