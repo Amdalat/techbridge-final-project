@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | TechBridge</title>
+    <link rel="icon" href="../assets/images/techbridge-logo.png" type="image/png">
+    <script src="./scripts/theme.js"></script>
+    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/auth.css">
+    <script src="./scripts/auth.js" defer></script>
+</head>
+<body>
+    <header class="container nav-bar" id="top">
+        <a class="brand" href="index.html" aria-label="TechBridge home">
+            <span><img src="../assets/images/techbridge-logo.png" width="120" height="40" alt="TechBridge" style="margin-left: -10px; margin-bottom: -10px;"><small>BY BASELINK SERVICES LIMITED</small></span>
+        </a>
+
+        <nav class="desktop-links" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="programs.html">Programs</a>
+            <details class="nav-dropdown">
+                <summary>Internship <span aria-hidden="true">▾</span></summary>
+                <div class="dropdown-menu">
+                    <a href="index.html#internship">Internship Summary</a>
+                    <a href="internship.html">Internship Tasks</a>
+                </div>
+            </details>
+            <a href="challenges.html">Challenges</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="index.html#community">Community</a>
+        </nav>
+
+        <div class="nav-actions desktop-actions">
+            <a class="button button-navy" href="https://forms.gle/zQ1eYxcA5tEY6vzr9" target="_blank" rel="noopener noreferrer">Apply now &#8599;&#65038;</a>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+        </div>
+
+        <details class="mobile-nav">
+            <summary>Menu <span aria-hidden="true">▾</span></summary>
+            <nav aria-label="Mobile navigation">
+                <a href="index.html">Home</a>
+                <a href="index.html#about">About</a>
+                <a href="programs.html">Programs</a>
+                <details class="nav-dropdown">
+                    <summary>Internship <span aria-hidden="true">▾</span></summary>
+                    <div class="dropdown-menu">
+                        <a href="index.html#internship">Internship Summary</a>
+                        <a href="internship.html">Internship Tasks</a>
+                    </div>
+                </details>
+                <a href="challenges.html">Challenges</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="index.html#community">Community</a>
+                <div class="nav-actions mobile-actions">
+                    <a class="button button-navy" href="https://forms.gle/zQ1eYxcA5tEY6vzr9" target="_blank" rel="noopener noreferrer">Apply now &#8599;&#65038;</a>
+                    <button type="button" class="theme-toggle" id="mobile-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+                </div>
+            </nav>
+        </details>
+    </header>
+    <main class="auth-page">
+        <section class="auth-card">
+            <p class="subhead">TECHBRIDGE / INTERN</p>
+            <h1>Create your account</h1>
+            <p class="muted-text">Start your internship journey.</p>
+
+            <form id="auth-form" data-mode="register">
+                <label for="name">Full name</label>
+                <input id="name" name="name" autocomplete="name" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required>
+                
+                <label for="track">Internship track</label>
+                <select id="track" name="track" required>
+                    <option value="">Choose your track</option>
+                    <option value="web dev">Web Development</option>
+                    <option value="data analysis">Data Analytics</option>
+                </select>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required>
+                
+                <button type="submit" class="button button-navy">Create account</button>
+            </form>
+            <p id="auth-message" role="status"></p>
+            <p>Already registered? <a class="blue-text" href="login.html">Sign in</a></p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TechBridge</title>
+    <link rel="icon" href="../assets/images/techbridge-logo.png" type="image/png">
+    <script src="./scripts/theme.js"></script>
+    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/internship.css">
+    <link rel="stylesheet" href="./styles/dashboard.css">
+    <link rel="stylesheet" href="./styles/auth.css">
+    <link rel="stylesheet" href="./styles/admin.css">
+    <script src="./scripts/admin.js" defer></script>
+</head>
+<body>
+    <header class="container nav-bar" id="top">
+    <a class="brand" href="index.html" aria-label="TechBridge home">
+        <span><img src="../assets/images/techbridge-logo.png" width="120" height="40" alt="TechBridge" style="margin-left: -10px; margin-bottom: -10px;"><small>BY BASELINK SERVICES LIMITED</small></span>
+    </a>
+
+    <nav class="desktop-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#programs">Programs</a>
+        <details class="nav-dropdown">
+            <summary>Internship <span aria-hidden="true">▾</span></summary>
+            <div class="dropdown-menu">
+                <a href="index.html#internship">Internship Summary</a>
+                <a href="internship.html">Internship Tasks</a>
+            </div>
+        </details>
+        <a href="challenges.html">Challenges</a>
+        <a href="admin.html" aria-current="page">Dashboard</a>
+        <a href="index.html#community">Community</a>
+    </nav>
+
+    <div class="nav-actions desktop-actions">
+        <a class="button button-navy" href="https://forms.gle/zQ1eYxcA5tEY6vzr9" target="_blank" rel="noopener noreferrer">Apply now &#8599;&#65038;</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+    </div>
+
+    <details class="mobile-nav">
+        <summary>Menu <span aria-hidden="true">▾</span></summary>
+        <nav aria-label="Mobile navigation">
+            <a href="index.html">Home</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#programs">Programs</a>
+            <details class="nav-dropdown">
+                <summary>Internship <span aria-hidden="true">▾</span></summary>
+                <div class="dropdown-menu">
+                    <a href="index.html#internship">Internship Summary</a>
+                    <a href="internship.html">Internship Tasks</a>
+                </div>
+            </details>
+            <a href="challenges.html">Challenges</a>
+            <a href="admin.html" aria-current="page">Dashboard</a>
+            <a href="index.html#community">Community</a>
+            <div class="nav-actions mobile-actions">
+                <a class="button button-navy" href="https://forms.gle/zQ1eYxcA5tEY6vzr9" target="_blank" rel="noopener noreferrer">Apply now &#8599;&#65038;</a>
+                <button type="button" class="theme-toggle" id="mobile-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"></button>
+            </div>
+        </nav>
+    </details>
+</header>
+
+    <main>
+        <section class="hero admin-hero">
+            <div class="container">
+                <p class="subhead subhead-light">TECHBRIDGE / ADMIN</p>
+                <h1>Welcome, <span id="admin-name">Admin.</span></h1>
+                <p class="hero-description">Manage the internship tasks for both learning tracks.</p>
+                <div class="actions">
+                    <button class="button button-border" style="color: red;" id="logout" type="button">Log out</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container">
+            <p id="admin-message" role="status">Checking account...</p>
+            <div id="admin-panel" hidden>
+                <div class="section-heading">
+                    <div>
+                        <p class="subhead">TASK MANAGEMENT</p>
+                        <h2>Manage internship tasks.</h2>
+                    </div>
+                    <p class="muted-text" id="admin-count"></p>
+                </div>
+
+                <div class="filters" id="admin-tracks">
+                    <button type="button" data-track="web dev" class="active">Web Development</button>
+                    <button type="button" data-track="data analysis">Data Analytics</button>
+                </div>
+
+                <div class="admin-layout">
+                    <div class="dashboard-task-grid" id="admin-task-grid"></div>
+                    <section class="auth-card admin-form">
+                        <h2 id="form-title">Add a task</h2>
+                        <form id="task-form">
+                            <label for="title">Task title</label>
+                            <input id="title" name="title" required>
+
+                            <label for="description">Short description</label>
+                            <textarea id="description" name="description" rows="3" required></textarea>
+                            
+                            <label for="details">Task details</label>
+                            <textarea id="details" name="details" rows="4" required></textarea>
+                            
+                            <label for="skills">Skills covered</label>
+                            <input id="skills" name="skills" required>
+                            
+                            <button type="submit" class="button button-lime" id="save-task">Add Task</button>
+                            <button type="button" class="button button-navy" id="cancel-edit" hidden>Cancel Edit</button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
