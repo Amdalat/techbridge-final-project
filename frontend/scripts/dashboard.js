@@ -1,157 +1,9 @@
-// const webTasks = [
-//     {
-//         id: 1,
-//         title: "Build the TechBridge Homepage",
-//         description: "Create a responsive homepage using HTML and CSS.",
-//         details: "Build the TechBridge homepage with navigation, hero, program information, internship overview and footer.",
-//         skills: "HTML, CSS and responsive design",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 2,
-//         title: "Build the TechBridge Programs Experience",
-//         description: "Create a page introducing the available programs.",
-//         details: "Present the Data Analytics and Web Development programs, their benefits, requirements and frequently asked questions.",
-//         skills: "HTML, CSS, layouts and navigation",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 3,
-//         title: "Build the Internship Tasks Experience",
-//         description: "Create an organised internship task roadmap.",
-//         details: "Display the eight internship tasks using a timeline, task descriptions and difficulty information.",
-//         skills: "HTML, CSS and structured layouts",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 4,
-//         title: "Build an Interactive Internship Roadmap",
-//         description: "Make the internship roadmap interactive.",
-//         details: "Use JavaScript to switch between internship tracks, generate tasks dynamically and filter tasks.",
-//         skills: "JavaScript, arrays, objects and DOM manipulation",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 5,
-//         title: "Build the TechBridge Challenge Hub",
-//         description: "Create a collection of practical learning challenges.",
-//         details: "Build a Challenge Hub with dynamically generated challenges, track filters, difficulty filters and challenge details.",
-//         skills: "JavaScript, filtering and event listeners",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 6,
-//         title: "Build an Interactive Intern Dashboard",
-//         description: "Create a dashboard for tracking internship progress.",
-//         details: "Build an interactive dashboard with task tracking, progress calculations, task filtering and a technology explorer.",
-//         skills: "JavaScript, DOM manipulation and progress calculations",
-//         status: "In Progress"
-//     },
-
-//     {
-//         id: 7,
-//         title: "Upcoming Internship Task",
-//         description: "Details will be available when the task is introduced.",
-//         details: "This task has not been officially introduced.",
-//         skills: "To be announced",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 8,
-//         title: "Build the Complete TechBridge Internship Platform",
-//         description: "Combine the internship features into a complete platform.",
-//         details: "Integrate the different TechBridge pages and interactive features into one consistent experience.",
-//         skills: "HTML, CSS, JavaScript and project integration",
-//         status: "Not Started"
-//     }
-// ];
-
-// const analyticsTasks = [
-//     {
-//         id: 1,
-//         title: "Data Cleaning Basics",
-//         description: "Clean a messy dataset using Google Sheets or Excel.",
-//         details: "Identify and fix duplicate rows, blank cells, inconsistent formatting and incorrect data types.",
-//         skills: "Excel, Google Sheets and data cleaning",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 2,
-//         title: "Formulas & Pivot Tables",
-//         description: "Extract useful insights from a dataset.",
-//         details: "Use spreadsheet formulas and Pivot Tables to answer questions and analyse data.",
-//         skills: "Spreadsheet formulas and Pivot Tables",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 3,
-//         title: "Data Visualization",
-//         description: "Create charts and a simple dashboard.",
-//         details: "Present useful insights from a dataset using appropriate charts and visualisations.",
-//         skills: "Charts, dashboards and data visualisation",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 4,
-//         title: "Introduction to SQL",
-//         description: "Learn how to query databases using SQL.",
-//         details: "Practice basic SQL queries and use them to answer real-world questions about data.",
-//         skills: "SQL, SELECT, WHERE and ORDER BY",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 5,
-//         title: "SQL Joins & Aggregations",
-//         description: "Analyse information across multiple tables.",
-//         details: "Use JOIN, GROUP BY and aggregate functions such as COUNT, SUM and AVG.",
-//         skills: "SQL joins, grouping and aggregate functions",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 6,
-//         title: "Lookup Functions & Data Wrangling",
-//         description: "Combine and organise related datasets.",
-//         details: "Use VLOOKUP or XLOOKUP to combine related datasets and handle data mismatches.",
-//         skills: "VLOOKUP, XLOOKUP and data wrangling",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 7,
-//         title: "Mini Analysis Project",
-//         description: "Complete a small end-to-end data analysis project.",
-//         details: "Combine data cleaning, formulas, Pivot Tables, charts and recommendations.",
-//         skills: "Data cleaning, analysis and reporting",
-//         status: "Not Started"
-//     },
-
-//     {
-//         id: 8,
-//         title: "Capstone Project",
-//         description: "Complete a comprehensive data analysis project.",
-//         details: "Combine spreadsheet analysis and SQL using at least two related tables.",
-//         skills: "Spreadsheets, SQL and data analysis",
-//         status: "Not Started"
-//     }
-// ];
-
-// const API_URL = "http://localhost:3000/api/tasks";
+let technologies = {};
 
 const API_URL = "/api/tasks";
 
-// let tasks = webTasks;
 let tasks = [];
+// let tasks = webTasks;
 let selectedTrack = "web dev";
 
 
@@ -201,8 +53,8 @@ async function loadTasks() {
     tasksLoaded = false;
 
     tasks = [];
-    updateProgress();
     taskGrid.innerHTML = "<p>Loading tasks...</p>";
+    updateProgress();
 
     try {
         const response = await apiFetch(`${API_URL}?track=${track}`);
@@ -236,11 +88,19 @@ async function loadTasks() {
     }
 }
 
-// Escape text from the API before inserting it into HTML.
 function escapeHTML(value) {
-    const element = document.createElement("span");
-    element.textContent = value;
-    return element.innerHTML;
+    const span = document.createElement("span");
+    span.textContent = value ?? "";
+    return span.innerHTML.replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
+function safeLink(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" ? url.href : "#";
+    } catch {
+        return "#";
+    }
 }
 
 // generatecards
@@ -271,7 +131,7 @@ function displayTasks() {
     if (filteredTasks.length === 0) {
         taskGrid.innerHTML = `
             <p class="empty-tasks">
-                No matching results found.
+                No tasks found in this category.
             </p>
         `;
 
@@ -333,7 +193,7 @@ function updateProgress() {
     progressPercentage.textContent = percentage + "%";
     progressText.textContent = `${completed} / ${total} Tasks Completed`;
 
-    progressCircle.style.background = `conic-gradient(var(--progress-fill) ${percentage}%, var(--progress-empty) ${percentage}%)`;
+    progressCircle.style.background = `conic-gradient(var(--navy) ${percentage}%, #dce2e8 ${percentage}%)`;
 
     displayProgressBar();
 
@@ -398,7 +258,7 @@ function updateProgress() {
 //     displayTasks();
 //     updateProgress();
 // }
-async function completeTask(id, newStatus) {
+async function completeTask(id) {
     const task = tasks.find(task => {
         return task.id === id;
     });
@@ -409,7 +269,9 @@ async function completeTask(id, newStatus) {
 
     const track = selectedTrack;
 
-    const status = newStatus || (task.status === "Completed" ? "Not Started" : "Completed");
+    const status = task.status === "Completed"
+        ? "Not Started"
+        : "Completed";
 
     try {
         const response = await apiFetch(`${API_URL}/${id}?track=${track}`, {
@@ -513,21 +375,22 @@ taskModal.addEventListener("click", function(event) {
 // generate tech
 function displayTechnology(technology) {
     const tech = technologies[technology];
+    if (!tech) return;
     let usesList = "";
 
     tech.uses.forEach(use => {
-        usesList += `<li>${use}</li>`;
+        usesList += `<li>${escapeHTML(use)}</li>`;
     });
 
     technologyContent.innerHTML = `
-        <h3>${tech.title}</h3>
-        <p>${tech.description}</p>
+        <h3>${escapeHTML(tech.title)}</h3>
+        <p>${escapeHTML(tech.description)}</p>
         <h3>Common Uses and Technologies</h3>
         <ul>
             ${usesList}
         </ul>
 
-        <a href="${tech.link}" target="_blank" rel="noopener noreferrer" class="button button-navy"> Learn More &rarr;</a>
+        <a href="${escapeHTML(safeLink(tech.link))}" target="_blank" rel="noopener noreferrer" class="button button-navy"> Learn More &rarr;</a>
     `;
 }
 
@@ -543,38 +406,109 @@ technologyButtons.forEach(button => {
     });
 });
 
-// save progress
-// function saveProgress() {
-//     const taskProgress = tasks.map(task => {
-//         return {
-//             id: task.id,
-//             status: task.status
-//         };
-//     });
+// pick track
+trackButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        trackButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
 
-//     localStorage.setItem("techbridge-progress-" + selectedTrack, JSON.stringify(taskProgress)); 
-// }
+        button.classList.add("active");
+        selectedTrack = button.dataset.filter;
 
-// function loadProgress() {
-//     const savedProgress = localStorage.getItem("techbridge-progress-" + selectedTrack);
+        loadTasks();
 
-//     if (savedProgress) {
-//         const savedTasks = JSON.parse(savedProgress);
+    });
+});
 
-//         tasks.forEach(task => {
-//             const savedTask = savedTasks.find(item => {
-//                 return item.id === task.id;
-//             });
 
-//             if (savedTask) {
-//                 task.status = savedTask.status;
-//             }
-//         });
-//     }
-// }
-
-// The registered track is assigned by the backend.
 taskSearch.addEventListener("input", displayTasks);
+
+async function apiFetch(url, options = {}) {
+    const token = localStorage.getItem("token");
+    const response = await fetch(url, {
+        ...options,
+        headers: { ...options.headers, Authorization: `Bearer ${token}` }
+    });
+
+    if (response.status === 401) {
+        localStorage.removeItem("token");
+        window.location.replace("login.html");
+    }
+
+    return response;
+}
+
+async function loadLearningContent() {
+    try {
+        const response = await fetch("/api/content/technologies");
+        if (!response.ok) throw new Error("Unable to load technologies");
+        technologies = await response.json();
+        const active = document.querySelector(".filters.tech button.active");
+        displayTechnology(active?.dataset.tech || "nextjs");
+    } catch (error) {
+        technologyContent.textContent = "Unable to load technologies. Please try again.";
+    }
+
+    try {
+        const response = await fetch("/api/content/challenges");
+        if (!response.ok) return;
+        const challenges = await response.json();
+        document.querySelector(".challenge-banner-stats h2").textContent = challenges.length;
+    } catch (error) {
+        console.error("Unable to load challenge count");
+    }
+}
+
+async function initializeDashboard() {
+    if (!localStorage.getItem("token")) {
+        return logout();
+    }
+
+    try {
+        const response = await apiFetch("/api/auth/me");
+
+        if (!response.ok) {
+            throw new Error("Unable to load account");
+        }
+
+        const user = await response.json();
+
+        if (user.role === "admin") {
+            window.location.replace("admin.html");
+            return;
+        }
+
+        selectedTrack = user.track;
+
+        document.getElementById("intern-name").textContent = user.name + "!";
+
+        document.getElementById("code-name").textContent = JSON.stringify(user.name);
+
+        document.getElementById("intern-track").textContent =
+            user.track === "web dev"
+                ? "Web Development"
+                : "Data Analytics";
+
+        trackButtons.forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.filter === selectedTrack
+            );
+        });
+
+        loadTasks();
+        loadLearningContent();
+
+    } catch (error) {
+        console.error(error);
+
+        updateApiStatus(false);
+        taskGrid.textContent = "Unable to load account. Please try again.";
+    }
+}
+
+initializeDashboard();
 
 function logout() {
     localStorage.removeItem("token");
@@ -582,37 +516,3 @@ function logout() {
 }
 
 document.getElementById("logout").addEventListener("click", logout);
-
-async function apiFetch(url, options = {}) {
-    const response = await fetch(url, {
-        ...options,
-        headers: { ...options.headers, Authorization: `Bearer ${localStorage.getItem("token")}` }
-    });
-    if (response.status === 401) logout();
-    return response;
-}
-
-async function initializeDashboard() {
-    if (!localStorage.getItem("token")) return logout();
-    try {
-        // const response = await apiFetch("http://localhost:3000/api/auth/me");
-        const response = await apiFetch("/api/auth/me");
-        if (!response.ok) throw new Error("Unable to load account");
-        const user = await response.json();
-        if (user.role === "admin") {
-            window.location.replace("admin.html");
-            return;
-        }
-        selectedTrack = user.track;
-        document.getElementById("intern-name").textContent = user.name + "!";
-        document.getElementById("code-name").textContent = JSON.stringify(user.name);
-        document.getElementById("intern-track").textContent = user.track === "web dev" ? "Web Development" : "Data Analytics";
-        loadTasks();
-    } catch (error) {
-        updateApiStatus(false);
-        taskGrid.textContent = "Unable to load account. Please check the backend and refresh.";
-    }
-}
-
-initializeDashboard();
-displayTechnology("nextjs");

@@ -1,6 +1,5 @@
-// challenges
-
-
+let challenges = [];
+let challengesLoaded = false;
 
 const challengeGrid = document.getElementById("challenge-grid");
 const trackFilter = document.getElementById("track-filter");
@@ -14,6 +13,12 @@ const closeModal = document.getElementById("close-modal");
 const challengeSearch = document.getElementById("challenge-search");
 
 // generate challenge cards
+function escapeHTML(value) {
+  const span = document.createElement("span");
+  span.textContent = value ?? "";
+  return span.innerHTML;
+}
+
 function displayChallenges(challengeList) {
   challengeGrid.innerHTML = "";
   challengeList.forEach(function(challenge) {
@@ -21,13 +26,13 @@ function displayChallenges(challengeList) {
     card.classList.add("challenge-card");
     card.innerHTML = `
       <div class="challenge-meta">
-      <span class="challenge-tag">${challenge.track}</span>
-      <span class="challenge-tag">${challenge.difficulty}</span>
+      <span class="challenge-tag">${escapeHTML(challenge.track)}</span>
+      <span class="challenge-tag">${escapeHTML(challenge.difficulty)}</span>
       </div>
 
-      <h3>${challenge.title}</h3>
-      <p>${challenge.description}</p>
-      <p class="challenge-outcome"> <strong>Expected outcome:</strong> ${challenge.outcome}</p>
+      <h3>${escapeHTML(challenge.title)}</h3>
+      <p>${escapeHTML(challenge.description)}</p>
+      <p class="challenge-outcome"> <strong>Expected outcome:</strong> ${escapeHTML(challenge.outcome)}</p>
 
       <button type="button" class="button button-navy view-challenge" data-id="${challenge.id}">View Challenge</button>
     `;
@@ -42,6 +47,7 @@ function displayChallenges(challengeList) {
 
 // filtering
 function filterChallenges() {
+    if (!challengesLoaded) return;
     const selectedTrack = trackFilter.value;
     const selectedDifficulty = difficultyFilter.value;
     const search = challengeSearch.value.toLowerCase().trim();
@@ -109,4 +115,17 @@ modal.addEventListener("click", function(event) {
 
 
 // displayChallenges(challenges);
-filterChallenges();
+async function loadChallenges() {
+  challengeCount.textContent = "Loading challenges...";
+  try {
+    const response = await fetch("/api/content/challenges");
+    if (!response.ok) throw new Error("Unable to load challenges");
+    challenges = await response.json();
+    challengesLoaded = true;
+    filterChallenges();
+  } catch (error) {
+    challengeCount.textContent = "Unable to load challenges. Please try again.";
+  }
+}
+
+loadChallenges();

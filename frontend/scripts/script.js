@@ -1,107 +1,5 @@
-// data analytics tasks
-const analyticsTasks = [
-  {
-    title: "Data Cleaning Basics",
-    day: 1,
-    difficulty: "Beginner",
-    description: "Clean a messy dataset using Google Sheets or Excel. Identify and fix duplicate rows, blank cells, inconsistent formatting, and incorrect data types."
-  },
-  {
-    title: "Formulas & Pivot Tables",
-    day: 4,
-    difficulty: "Beginner",
-    description: "Use spreadsheet formulas and Pivot Tables to answer questions and extract useful insights from a dataset."
-  },
-  {
-    title: "Data Visualization",
-    day: 8,
-    difficulty: "Beginner &rarr; Intermediate",
-    description: "Create charts and a simple dashboard that communicate useful insights from a dataset."
-  },
-  {
-    title: "Introduction to SQL",
-    day: 11,
-    difficulty: "Beginner &rarr; Intermediate",
-    description: "Practice basic SQL queries and use them to answer real-world questions about data."
-  },
-  {
-    title: "SQL Joins & Aggregations",
-    day: 15,
-    difficulty: "Intermediate",
-    description: "Use JOIN, GROUP BY and aggregate functions such as COUNT, SUM and AVG to analyze information across multiple tables."
-  },
-  {
-    title: "Lookup Functions & Data Wrangling",
-    day: 19,
-    difficulty: "Intermediate",
-    description: "Use VLOOKUP or XLOOKUP to combine related datasets and handle data mismatches."
-  },
-  {
-    title: "Mini Analysis Project",
-    day: 22,
-    difficulty: "Intermediate",
-    description: "Complete a small end-to-end analysis involving data cleaning, formulas, Pivot Tables, charts and recommendations."
-  },
-  {
-    title: "Capstone Project",
-    day: 26,
-    difficulty: "Intermediate",
-    description: "Complete a larger project combining spreadsheet analysis and SQL using at least two related tables."
-  }
-];
-
-// web dev tasks
-const webTasks = [
-  {
-    title: "Build the TechBridge Homepage",
-    day: 1,
-    difficulty: "Beginner",
-    description: "Create the first version of the TechBridge website using HTML and CSS."
-  },
-  {
-    title: "Build the TechBridge Programs Experience",
-    day: 4,
-    difficulty: "Beginner",
-    description: "Create a Programs experience presenting TechBridge's available learning programs."
-  },
-  {
-    title: "Build the Internship Tasks Experience",
-    day: 8,
-    difficulty: "Beginner &rarr; Intermediate",
-    description: "Create an interface that presents the TechBridge internship tasks and helps users understand the internship journey."
-  },
-  {
-    title: "Build an Interactive Internship Roadmap",
-    day: 11,
-    difficulty: "Beginner &rarr; Intermediate",
-    description: "Use JavaScript to allow visitors to switch between the Data Analytics and Web Development internship tracks."
-  },
-  {
-    title: "Build the Intern Registration Experience",
-    day: 15,
-    difficulty: "Intermediate",
-    description: "Create a professional registration and onboarding interface for TechBridge interns."
-  },
-  {
-    title: "Build the Task Submission System",
-    day: 19,
-    difficulty: "Intermediate",
-    description: "Create an interface through which interns can prepare and submit their task work."
-  },
-  {
-    title: "Build the Intern Dashboard",
-    day: 22,
-    difficulty: "Intermediate",
-    description: "Create a dashboard where an intern can view their profile, progress, tasks and submissions."
-  },
-  {
-    title: "Build the Complete TechBridge Internship Platform",
-    day: 26,
-    difficulty: "Intermediate",
-    description: "Combine the different components created during the internship into a complete TechBridge platform."
-  }
-];
-
+let roadmap = null;
+let activeTrack = "web";
 
 const timeline = document.querySelector(".task-timeline");
 const selectedTrack = document.querySelector("#selected-track");
@@ -139,15 +37,23 @@ function filterTasks() {
   });
 }
 
+function escapeHTML(value) {
+  const span = document.createElement("span");
+  span.textContent = value ?? "";
+  return span.innerHTML;
+}
+
 // generate the tasks
 function displayTasks(track) {
+  activeTrack = track;
+  if (!roadmap) return;
   let tasks;
 
   if (track === "analytics") {
-    tasks = analyticsTasks;
+    tasks = roadmap.analytics;
     selectedTrack.textContent = "Data Analytics";
   } else {
-    tasks = webTasks;
+    tasks = roadmap.web;
     selectedTrack.textContent = "Web Development";
   }
 
@@ -178,15 +84,15 @@ function displayTasks(track) {
           <span class="task-day">
             DAY ${String(task.day).padStart(2, "0")}
           </span>
-          <span class="task-level">${task.difficulty}</span>
+          <span class="task-level">${escapeHTML(task.difficulty.replaceAll("&rarr;", "→"))}</span>
         </div>
 
-        <h3>${task.title}</h3>
-        <p>${task.description}</p>
+        <h3>${escapeHTML(task.title)}</h3>
+        <p>${escapeHTML(task.description)}</p>
 
         <details>
           <summary>View task details</summary>
-          <p>${task.details}</p>
+          <p>${escapeHTML(task.details)}</p>
         </details>
       </article>
     `;
@@ -226,4 +132,16 @@ filterButtons.forEach((button) => {
   });
 });
 
-displayTasks("web");
+async function loadRoadmap() {
+  timeline.textContent = "Loading tasks...";
+  try {
+    const response = await fetch("/api/content/roadmap");
+    if (!response.ok) throw new Error("Unable to load tasks");
+    roadmap = await response.json();
+    displayTasks(activeTrack);
+  } catch (error) {
+    timeline.textContent = "Unable to load tasks. Please try again.";
+  }
+}
+
+loadRoadmap();

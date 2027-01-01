@@ -1,4 +1,3 @@
-// const AUTH_URL = "http://localhost:3000/api/auth";
 const AUTH_URL = "/api/auth";
 const authForm = document.getElementById("auth-form");
 const authMessage = document.getElementById("auth-message");

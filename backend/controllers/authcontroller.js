@@ -1,12 +1,9 @@
-const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { randomUUID } = require('crypto');
-const { readUsers, saveUsers } = require('../utils/users');
-const { authenticate } = require('../middleware/auth');
-const router = express.Router();
+const User = require('../models/usermodel');
 
-router.post('/register', async (req, res) => {
+async function register(req, res) {
     const { name, email, password, track } = req.body || {};
     if (typeof name !== 'string' || !name.trim() ||
         typeof email !== 'string' || !email.trim() ||
@@ -20,27 +17,28 @@ router.post('/register', async (req, res) => {
     try {
         const normalizedEmail = email.trim().toLowerCase();
         const hashedPassword = await bcrypt.hash(password, 10);
-        const users = readUsers();
-        if (users.some(user => user.email === normalizedEmail)) {
+        if (await User.findOne({ email: normalizedEmail })) {
             return res.status(409).json({ message: 'Email already registered' });
         }
-        users.push({ id: randomUUID(), name: name.trim(), email: normalizedEmail,
+        await User.create({ id: randomUUID(), name: name.trim(), email: normalizedEmail,
             password: hashedPassword, track, role: 'intern' });
-        saveUsers(users);
         res.status(201).json({ message: 'Account created successfully' });
     } catch (error) {
-        console.error("Registration error:", error);
+        if (error.code === 11000) {
+            return res.status(409).json({ message: "Email already registered" });
+        }
+        console.error("Registration error:", error.message);
         res.status(500).json({ message: 'Unable to create account' });
     }
-});
+}
 
-router.post('/login', async (req, res) => {
+async function login(req, res) {
     const { email, password } = req.body || {};
     if (typeof email !== 'string' || typeof password !== 'string') {
         return res.status(400).json({ message: 'Email and password are required' });
     }
     try {
-        const user = readUsers().find(user => user.email === email.trim().toLowerCase());
+        const user = await User.findOne({ email: email.trim().toLowerCase() }).lean();
         if (!user || !(await bcrypt.compare(password, user.password))) {
             return res.status(401).json({ message: 'Invalid email or password' });
         }
@@ -48,14 +46,15 @@ router.post('/login', async (req, res) => {
         const { id, name, email: userEmail, track, role } = user;
         res.json({ token, user: { id, name, email: userEmail, track, role } });
     } catch (error) {
-        console.error("Login error:", error);
+        console.error("Login error:", error.message);
         res.status(500).json({ message: 'Unable to sign in' });
     }
-});
+}
 
-router.get('/me', authenticate, (req, res) => {
+function getUser(req, res) {
     const { id, name, email, track, role } = req.user;
     res.json({ id, name, email, track, role });
-});
+}
 
-module.exports = router;
+module.exports = { register, login, getUser };
+
